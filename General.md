@@ -37,13 +37,69 @@ dependencies {
     api "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion"
 }
 ```
-2. Remove the eclipse specific stuff by searching for **eclipse** and remove it. After the first two steps you should have no more warnings.
-E.g.:
+
+***
+
+2. Remove the eclipse specific stuff. After the first two steps you should have no more warnings.
+Remove following from your **desktop build.gradle**
 ```
+eclipse {
+    project {
+        name = appName + "-desktop"
+        linkedResource name: 'assets', type: '2', location: 'PARENT-1-PROJECT_LOC/android/assets'
+    }
+}
+```
+Remove following from your **core build.gradle**
+```
+eclipse.project {
+    name = appName + "-core"
+}
+```
+Remove following from your **android build.gradle**
+```
+// sets up the Android Eclipse project, using the old Ant based build.
+eclipse {
+    // need to specify Java source sets explicitly, SpringSource Gradle Eclipse plugin
+    // ignores any nodes added in classpath.file.withXml
+    sourceSets {
+        main {
+            java.srcDirs "src", 'gen'
+        }
+    }
+
+    jdt {
+        sourceCompatibility = 1.6
+        targetCompatibility = 1.6
+    }
+
+    classpath {
+        plusConfigurations += [ project.configurations.compile ]        
+        containers 'com.android.ide.eclipse.adt.ANDROID_FRAMEWORK', 'com.android.ide.eclipse.adt.LIBRARIES'       
+    }
+
+    project {
+        name = appName + "-android"
+        natures 'com.android.ide.eclipse.adt.AndroidNature'
+        buildCommands.clear();
+        buildCommand "com.android.ide.eclipse.adt.ResourceManagerBuilder"
+        buildCommand "com.android.ide.eclipse.adt.PreCompilerBuilder"
+        buildCommand "org.eclipse.jdt.core.javabuilder"
+        buildCommand "com.android.ide.eclipse.adt.ApkBuilder"
+    }
+}
+```
+Remove following from your **project build.gradle**
+```
+apply plugin: "eclipse"
+// ...
 tasks.eclipse.doLast {
     delete ".project"
 }
 ```
+
+***
+
 3. For **Gradle 5.x compatability** change the following in your **desktop build.gradle** file from
 ```
 task dist(type: Jar) {
@@ -70,6 +126,9 @@ task dist(type: Jar) {
     }
 }
 ```
+
+***
+
 4. To run your DesktopLauncher as normal Kotlin run/debug configuration, you will need to add the following lines to your **build.gradle desktop** file. Otherwise it cannot load the DesktopLauncher main class.
 ```
 dependencies {
@@ -77,6 +136,9 @@ dependencies {
     runtimeClasspath files("build/classes/kotlin/main")
 }
 ```
+
+***
+
 5. Now you should be ready to go! You can change your **gradle-wrapper.properties** file to use Gradle 5.x
 ```
 distributionUrl=https\://services.gradle.org/distributions/gradle-5.1.1-all.zip
@@ -85,5 +147,12 @@ and also use the latest gradle build version in your **project build.gradle** fi
 ```
 classpath 'com.android.tools.build:gradle:3.4.0'
 ```
+
+***
+
 6. Convert your **DesktopLauncher** and **Game** class to Kotlin and setup a run configuration. If everything works you should see the usual empty libgdx game window with the bad logic texture and a red background.
 
+![Convert](https://www.dropbox.com/s/uk7gzb06y5ep91q/convert.png?raw=1)
+![Create run configuration](https://www.dropbox.com/s/1dxp886km2tka1p/run.png?raw=1)
+![Update configuration](https://www.dropbox.com/s/5ucdepqz1xaryng/run-config.png?raw=1)
+![Empty game screen](https://www.dropbox.com/s/rlhe6h20m7da8co/empty-game.png?raw=1)
