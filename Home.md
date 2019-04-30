@@ -7,7 +7,7 @@ It should give you a good starting point for developing your own games in the fu
 
 This tutorial **will not** explain LibGDX or Kotlin basics. I will assume that you have already some basic knowledge meaning that you already read the **A Simple Game** tutorial and also, that you already have at least a little understanding and experience with Kotlin.
 
-If you are interested, please check out the **Table of Contents** to the right. It is sorted from top to bottom to guide you through step by step.
+If you are interested, please check out the **Table of Contents**. It is sorted from top to bottom to guide you through step by step.
 
 ***
 
