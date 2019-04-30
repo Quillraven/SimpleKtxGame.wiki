@@ -1,1 +1,46 @@
-...
+Setup is done? Initial LibGDX game window is starting up? Great job! :)
+
+Now let's focus on the fun part. First we will look into the [app](https://github.com/libktx/ktx/blob/master/app/README.md) extension from LibKTX.
+
+As mentioned in the [LibGDX Extending the Simple Game](https://github.com/libgdx/libgdx/wiki/Extending-the-simple-game) wikipedia page it is a good practice to use the **Game** and **Screen** class.
+I think everyone who used these classes before knows that you will need to write your own _ScreenCache_ or something similar to avoid creating new screens all the time and to remember the old status of your screen when switching through them.
+
+Luckily for us LibKTX already takes care of that with its [KtxGame](https://github.com/libktx/ktx/blob/master/app/src/main/kotlin/ktx/app/game.kt) implementation.
+
+Therefore our main game class will extend **KtxGame<KtxScreen>**. KtxGame has two optional parameters:
+```
+class Game : KtxGame<KtxScreen>()
+```
+1. **firstScreen**: This will define the initial screen when starting up your game. Since our first screen will require some additional information we cannot pass it immediatly and therefore we don't specify it.<br>
+In this case it will use the **emptyScreen()** implementation from LibKTX which is a **KtxScreen** implementation which overrides all **Screen** methods with an empty body
+2. **clearScreen**: default is **true** which means that at the beginning of the **render** method KtxGame will automatically clear the screen before calling the screen's render method. In my opinion this is a desired behavior for almost every game and it is nice that LibKTX takes care of that for us automatically.<br>
+```
+inline fun clearScreen(red: Float, green: Float, blue: Float, alpha: Float = 1f) {
+  Gdx.gl.glClearColor(red, green, blue, alpha)
+  Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
+}
+```
+
+***
+
+Besides **KtxGame** there is also **KtxScreen** and our screens (LoadingScreen and GameScreen) will implement KtxScreen instead of the normal LibGDX Screen interface. <br>
+This is also a convenient way to only implement those methods that you need since there is no _ScreenAdapter_ in LibGDX available.
+
+You can add screens to your game via **addScreen** and change to a specific screen via **setScreen**.<br>
+Note that you cannot add the same screen multiple times to the game. If you want to do that you first need to call **removeScreen** before adding the screen again.
+```
+override fun create() {
+        // ...
+            addScreen(LoadingScreen(inject(), inject<Viewport>().camera, inject(), inject(), inject()))
+        }
+
+        // first screen is our LoadingScreen
+        setScreen<LoadingScreen>()
+        super.create()
+    }
+```
+
+***
+
+This ends the basic LibKTX application section. We did not cover all the code which is in this class as this will be done in their specific sections.<br>
+For example we did not talk about the **inject()** part of the LoadingScreen parameters. That will be mentioned later on in the [inject](www.tbd.td) section.
