@@ -2,6 +2,41 @@ Setup is done? Initial LibGDX game window is starting up? Great job! :)
 
 Now let's focus on the fun part. First we will look into the [app](https://github.com/libktx/ktx/blob/master/app/README.md) extension from LibKTX.
 
+To use these extensions we first need to update our project's **build.gradle** file by adding a **ktxVersion** variable and a new dependency to our **core** project.
+```
+allprojects {
+    apply plugin: "idea"
+
+    version = '1.0'
+    ext {
+        appName = "A simple libktx game"
+        gdxVersion = '1.9.9'
+        roboVMVersion = '2.3.6'
+        box2DLightsVersion = '1.4'
+        ashleyVersion = '1.7.3'
+        aiVersion = '1.8.1'
+        ktxVersion = '1.9.9-b1' // <-- this is new
+    }
+
+    repositories {
+        //...
+    }
+}
+// ...
+project(":core") {
+    apply plugin: "kotlin"
+
+    dependencies {
+        api "com.badlogicgames.gdx:gdx:$gdxVersion"
+        api "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion"
+        api "io.github.libktx:ktx-app:$ktxVersion" // <-- adding the LibKTX app extension
+    }
+}
+```
+After that we are ready to start!
+
+***
+
 As mentioned in the [LibGDX Extending the Simple Game](https://github.com/libgdx/libgdx/wiki/Extending-the-simple-game) wikipedia page it is a good practice to use the **Game** and **Screen** class.
 I think everyone who used these classes before knows that you will need to write your own _ScreenCache_ or something similar to avoid creating new screens all the time and to remember the old status of your screen when switching through them.
 
