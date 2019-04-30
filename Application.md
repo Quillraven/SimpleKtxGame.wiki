@@ -82,7 +82,164 @@ override fun create() {
 
 ***
 
-TODO other code improvements and code snippet for the changes. Also link to new repository branch containing the final code
+Let's check-out some of the code changes including some general coding conventions and Kotlin best practices. This reduces the lines of code needed quite a bit and is easier to read and maintain.<br>
+The final code can be checked out with the [01-app branch](https://github.com/Quillraven/SimpleKtxGame/tree/01-app).
+
+* We are now using **KtxGame** instead of **Game** and by adding the MainMenuScreen via `addScreen` and setting it via `setScreen`, our game will start with the MainMenu. <br>
+Also, a call to `super.dispose()` will automatically call the dispose method of all screens added via _addScreen_. <br>
+In addition we changed **lateinit var** batch and font to **val by lazy** because a batch should not get reassigned and with lazy initialization these resources are really only allocated the first time they are used, which is a nicer solution in my opinion.
+
+    ```Kotlin
+    class Game : KtxGame<KtxScreen>() {
+        val batch by lazy { SpriteBatch() }
+        // use LibGDX's default Arial font
+        val font by lazy { BitmapFont() }
+
+        override fun create() {
+            addScreen(MainMenuScreen(this))
+            setScreen<MainMenuScreen>()
+            super.create()
+        }
+
+        override fun dispose() {
+            batch.dispose()
+            font.dispose()
+            super.dispose()
+        }
+    }
+    ```
+
+* We got rid of the `init` block since the camera can be directly assigned. Using `apply` also allows us to directly call `setToOrtho` within a single line. <br>
+Since we are implementing **KtxScreen** we do not need to override `hide`, `show`, `pause`, `resume`, `resize` and `dispose` anymore. <br>
+With Kotlin we can also use the **property access** syntax instead of calling the _setter_ methods. E.g. `game.batch.setProjectionMatrix(camera.combined)` can be simplified to `game.batch.projectionMatrix = camera.combined`. <br>
+We no longer need to call `Gdx.gl.glClearColor` and `Gdx.gl.glClear` because this is already done within **KtxGame**. <br>
+Finally, we are _adding_ and _setting_ our **GameScreen** and we __remove__ and __dispose__ our MainMenuScreen since it will no longer be needed.
+
+    ```Kotlin
+    class MainMenuScreen(val game: Game) : KtxScreen {
+        private var camera = OrthographicCamera().apply { setToOrtho(false, 800f, 480f) }
+
+        override fun render(delta: Float) {
+            camera.update()
+            game.batch.projectionMatrix = camera.combined
+
+            game.batch.begin()
+            game.font.draw(game.batch, "Welcome to Drop!!! ", 100f, 150f)
+            game.font.draw(game.batch, "Tap anywhere to begin!", 100f, 100f)
+            game.batch.end()
+
+            if (Gdx.input.isTouched) {
+                game.addScreen(GameScreen(game))
+                game.setScreen<GameScreen>()
+                game.removeScreen<MainMenuScreen>()
+                dispose()
+            }
+        }
+    }
+    ```
+
+* As a last step we also simplify our **GameScreen**. Similar to the **MainMenuScreen** we can do all the assignments of our private variables directly and by moving the `spawnRainDrop()` call from the `init` block to the `show` method let's us get rid of the `init` block. We again use the **property access** syntax, override only the necessary methods and don't call the _glClear_ methods. <br>
+Next we optimize our `spawnRainDrop` method by using the **Rectangle** constructor with four parameters and directly adding it to our **raindrops** array. <br>
+Thanks to Kotlin we can also avoid the string concatenation of **"Drops Collected: " + dropsGathered** and change it to a string template **"Drops Collected: $dropsGathered"**. <br>
+There is also an easier way to keep the bucket's x value within its boundaries. We use the `MathUtils.clamp(bucket.x, 0f, 800f - 64f)` method for it. <br>
+As a last step we change `Gdx.graphics.getDeltaTime()` to `delta` which is passed to the Screen's render method and represents the same value.
+
+    ```Kotlin
+    class GameScreen(val game: Game) : KtxScreen {
+        // load the images for the droplet & bucket, 64x64 pixels each
+        private var dropImage = Texture(Gdx.files.internal("images/drop.png"))
+        private var bucketImage = Texture(Gdx.files.internal("images/bucket.png"))
+        // load the drop sound effect and the rain background music
+        private var dropSound = Gdx.audio.newSound(Gdx.files.internal("sounds/drop.wav"))
+        private var rainMusic = Gdx.audio.newMusic(Gdx.files.internal("music/rain.mp3")).apply { isLooping = true }
+        // The camera ensures we can render using our target resolution of 800x480
+        //    pixels no matter what the screen resolution is.
+        private var camera = OrthographicCamera().apply { setToOrtho(false, 800f, 480f) }
+        // create a Rectangle to logically represent the bucket
+        // center the bucket horizontally
+        // bottom left bucket corner is 20px above
+        private var bucket = Rectangle(800f / 2f - 64f / 2f, 20f, 64f, 64f)
+        // create the touchPos to store mouse click position
+        private var touchPos = Vector3()
+        // create the raindrops array and spawn the first raindrop
+        private var raindrops = Array<Rectangle>() // gdx, not Kotlin Array
+        private var lastDropTime: Long = 0L
+        private var dropsGathered: Int = 0
+
+        private fun spawnRaindrop() {
+            raindrops.add(Rectangle(MathUtils.random(0f, 800f - 64f), 480f, 64f, 64f))
+            lastDropTime = TimeUtils.nanoTime()
+        }
+
+        override fun render(delta: Float) {
+            // generally good practice to update the camera's matrices once per frame
+            camera.update()
+
+            // tell the SpriteBatch to render in the coordinate system specified by the camera.
+            game.batch.projectionMatrix = camera.combined
+
+            // begin a new batch and draw the bucket and all drops
+            game.batch.begin()
+            game.font.draw(game.batch, "Drops Collected: $dropsGathered", 0f, 480f)
+            game.batch.draw(bucketImage, bucket.x, bucket.y, bucket.width, bucket.height)
+            for (raindrop in raindrops) {
+                game.batch.draw(dropImage, raindrop.x, raindrop.y)
+            }
+            game.batch.end()
+
+            // process user input
+            if (Gdx.input.isTouched) {
+                touchPos.set(Gdx.input.x.toFloat(), Gdx.input.y.toFloat(), 0f)
+                camera.unproject(touchPos)
+                bucket.x = touchPos.x - 64f / 2f
+            }
+            if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
+                bucket.x -= 200 * delta
+            }
+            if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+                bucket.x += 200 * delta
+            }
+
+            // make sure the bucket stays within the screen bounds
+            bucket.x = MathUtils.clamp(bucket.x, 0f, 800f - 64f)
+
+            // check if we need to create a new raindrop
+            if (TimeUtils.nanoTime() - lastDropTime > 1_000_000_000L) {
+                spawnRaindrop()
+            }
+
+            // move the raindrops, remove any that are beneath the bottom edge of the
+            //    screen or that hit the bucket.  In the latter case, play back a sound
+            //    effect also
+            val iter = raindrops.iterator()
+            while (iter.hasNext()) {
+                val raindrop = iter.next()
+                raindrop.y -= 200 * delta
+                if (raindrop.y + 64 < 0)
+                    iter.remove()
+    
+                if (raindrop.overlaps(bucket)) {
+                    dropsGathered++
+                    dropSound.play()
+                    iter.remove()
+                }
+            }
+        }
+
+        override fun show() {
+            // start the playback of the background music when the screen is shown
+            rainMusic.play()
+            spawnRaindrop()
+        }
+
+        override fun dispose() {
+            dropImage.dispose()
+            bucketImage.dispose()
+            dropSound.dispose()
+            rainMusic.dispose()
+        }
+    }
+    ```
 
 ***
 
