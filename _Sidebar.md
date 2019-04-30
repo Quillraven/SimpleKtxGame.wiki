@@ -1,8 +1,8 @@
 <ul>
-  <li>Home
+  <li><a href="https://github.com/Quillraven/SimpleKtxGame/wiki">Home</a>
     <ul>
-      <li>General</li>
-      <li>Application</li>
+      <li><a href="https://github.com/Quillraven/SimpleKtxGame/wiki/General">General</a></li>
+      <li><a href="https://github.com/Quillraven/SimpleKtxGame/wiki/Application">Application</a></li>
       <li>Inject</li>
       <li>Log</li>
     </ul>
