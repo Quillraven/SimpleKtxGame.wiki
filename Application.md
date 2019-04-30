@@ -44,9 +44,10 @@ Re-sync your gradle project to be able to use the new **KTX app** extensions.
 ***
 
 As mentioned in the [LibGDX Extending the Simple Game](https://github.com/libgdx/libgdx/wiki/Extending-the-simple-game) wikipedia page it is a good practice to use the **Game** and **Screen** class.
-I think everyone who used these classes before knows that you will need to write your own _ScreenCache_ or something similar to avoid creating new screens all the time and to remember the old status of your screen when switching through them.
+I think everyone who used these classes before knows that you will need to write your own _ScreenCache_ or something similar to avoid creating new screens all the time and to remember the old status of your screen when switching through them. <br>
+The second things is that you always had to manually take care of **disposing** screens and usually you anyway want to do that when your Game's `dispose()` method is called.
 
-Luckily for us LibKTX already takes care of that with its [KtxGame](https://github.com/libktx/ktx/blob/master/app/src/main/kotlin/ktx/app/game.kt) implementation.
+Luckily for us LibKTX already takes care of that with its [KtxGame](https://github.com/libktx/ktx/blob/master/app/src/main/kotlin/ktx/app/game.kt) implementation. It will have an internal _ScreenCache_ and it will automatically dispose all screens when dispose is called.
 
 Therefore our main game class will extend **KtxGame<KtxScreen>**. KtxGame has two optional parameters:
 ```Kotlin
@@ -73,14 +74,15 @@ Note that you cannot add the same screen multiple times to the game. If you want
 ```Kotlin
 override fun create() {
     // ...
-        addScreen(LoadingScreen(inject(), inject<Viewport>().camera, inject(), inject(), inject()))
-    }
-
-    // first screen is our LoadingScreen
-    setScreen<LoadingScreen>()
+    addScreen(MainMenuScreen(this))
+    setScreen<MainMenuScreen>()
     super.create()
 }
 ```
+
+***
+
+TODO other code improvements and code snippet for the changes. Also link to new repository branch containing the final code
 
 ***
 
