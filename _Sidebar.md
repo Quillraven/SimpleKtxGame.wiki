@@ -1,7 +1,5 @@
 ### Table of Contents
-
 ***
-
 <ul>
   <li><a href="https://github.com/Quillraven/SimpleKtxGame/wiki">Home</a>
     <ul>
