@@ -243,5 +243,5 @@ As a last step we change `Gdx.graphics.getDeltaTime()` to `delta` which is passe
 
 ***
 
-This ends the basic LibKTX application section. We did not cover all the code which is in this class as this will be done in their specific sections.<br>
-For example we did not talk about the **inject()** part of the LoadingScreen parameters. That will be mentioned later on in the [inject](https://github.com/Quillraven/SimpleKtxGame/wiki/Inject) section.
+This ends the basic LibKTX application section. The final code can be checked out via the [01-app branch](https://github.com/Quillraven/SimpleKtxGame/tree/01-app). <br>
+In the next section we will look into the **graphics** and **collections** extensions provided by **LibKTX** to also make our life easier when working with **SpriteBatch** and **Collections**.
