@@ -43,4 +43,4 @@ override fun create() {
 ***
 
 This ends the basic LibKTX application section. We did not cover all the code which is in this class as this will be done in their specific sections.<br>
-For example we did not talk about the **inject()** part of the LoadingScreen parameters. That will be mentioned later on in the [inject](www.tbd.td) section.
+For example we did not talk about the **inject()** part of the LoadingScreen parameters. That will be mentioned later on in the [inject](https://github.com/Quillraven/SimpleKtxGame/wiki/Inject) section.
