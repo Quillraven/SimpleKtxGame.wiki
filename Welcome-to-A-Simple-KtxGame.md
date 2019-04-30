@@ -1,5 +1,3 @@
-# Welcome to **A Simple KtxGame**!
-
 This tutorial is based on the [A Simple Game](https://github.com/libgdx/libgdx/wiki/A-simple-game) game from the original LibGDX wiki.
 The idea is to demonstrate a small example of how that game could look like in [Kotlin](https://kotlinlang.org/) using [LibKTX](https://github.com/libktx) which contains Kotlin extensions for LibGDX games and applications.
 
