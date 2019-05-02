@@ -4,7 +4,7 @@ Now let's focus on the fun part. First we will look into the [app](https://githu
 
 The starting point of the tutorial will be the [plain-kotlin branch](https://github.com/Quillraven/SimpleKtxGame/tree/plain-kotlin) that is simply containing the [Kotlin code](https://gist.github.com/dksmiffs/d921cc20ca6d96284266d13077929705) for the [LibGDX Extending the Simple Game](https://github.com/libgdx/libgdx/wiki/Extending-the-simple-game) tutorial.
 
-In this part we will improve the **Game** and **Screen** classes by using the **KTX** counterparts. In addition we will improve the code a little bit with some Kotlin beest practices.
+In this part we will improve the **Game** and **Screen** classes by using the **KTX** counterparts. In addition we will improve the code a little bit with some general coding and Kotlin best practices.
 
 ***
 
@@ -44,20 +44,36 @@ Re-sync your gradle project to be able to use the new **KTX app** extensions.
 ***
 
 As mentioned in the [LibGDX Extending the Simple Game](https://github.com/libgdx/libgdx/wiki/Extending-the-simple-game) wikipedia page it is a good practice to use the **Game** and **Screen** class.
-I think everyone who used these classes before knows that you will need to write your own _ScreenCache_ or something similar to avoid creating new screens all the time and to remember the old status of your screen when switching through them. <br>
-The second things is that you always had to manually take care of **disposing** screens and usually you anyway want to do that when your Game's `dispose()` method is called.
+I think everyone who used these classes before knows that you will need to write your own _ScreenCache_ or something similar to avoid creating new screens all the time and to remember the old status of your screen when switching between them. <br>
+The second thing is that you always had to manually take care of **disposing** screens and usually you anyway want to do that when your game's `dispose()` method is called.
 
-Luckily for us LibKTX already takes care of that with its [KtxGame](https://github.com/libktx/ktx/blob/master/app/src/main/kotlin/ktx/app/game.kt) implementation. It will have an internal _ScreenCache_ and it will automatically dispose all screens when dispose is called.
+What a coincidence but LibKTX will take care of that for us with its [KtxGame](https://github.com/libktx/ktx/blob/master/app/src/main/kotlin/ktx/app/game.kt) implementation! It will have an internal _ScreenCache_ and it will automatically dispose all screens when dispose is called.
 
-Therefore our main game class will extend **KtxGame<KtxScreen>**. KtxGame has two optional parameters:
+Therefore our main game class will extend **KtxGame<KtxScreen>**. It has two optional parameters:
 ```Kotlin
-class Game : KtxGame<KtxScreen>()
+open class KtxGame<ScreenType : Screen>(firstScreen: ScreenType? = null, private val clearScreen: Boolean = true) : KtxApplicationAdapter {
+/** Holds references to all screens registered with [addScreen]. Allows to get a reference of the screen instance
+   * knowing only its type. */
+  protected val screens: ObjectMap<Class<out ScreenType>, ScreenType> = ObjectMap()
+  /** Currently shown screen. Unless overridden with [setScreen], uses an empty mock-up implementation to work around
+   * nullability and `lateinit` issues. [shownScreen] is a public property exposing this value as [ScreenType].
+   * @see shownScreen */
+  protected var currentScreen: Screen = firstScreen ?: emptyScreen()
+  // ...
+}
 ```
 1. **firstScreen**: This will define the initial screen when starting up your game. Since our first screen will require some additional information we cannot pass it immediatly and therefore we don't specify it.<br>
 In this case it will use the **emptyScreen()** implementation from LibKTX which is a **KtxScreen** implementation which overrides all **Screen** methods with an empty body
 2. **clearScreen**: default is **true** which means that at the beginning of the **render** method KtxGame will automatically clear the screen before calling the screen's render method. In my opinion this is a desired behavior for almost every game and it is nice that LibKTX takes care of that for us automatically.<br>
 
     ```Kotlin
+    override fun render() {
+        if (clearScreen) {
+          clearScreen(0f, 0f, 0f, 1f)
+        }
+        currentScreen.render(Gdx.graphics.deltaTime)
+    }
+
     inline fun clearScreen(red: Float, green: Float, blue: Float, alpha: Float = 1f) {
         Gdx.gl.glClearColor(red, green, blue, alpha)
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
@@ -109,7 +125,7 @@ In addition we changed **lateinit var** batch and font to **val by lazy** becaus
     }
     ```
 
-* We got rid of the `init` block since the camera can be directly assigned. Using `apply` also allows us to directly call `setToOrtho` within a single line. <br>
+* For the **MainMenuScreen** we got rid of the `init` block since the camera can be directly assigned. Using `apply` also allows us to directly call `setToOrtho` within a single line. <br>
 Since we are implementing **KtxScreen** we do not need to override `hide`, `show`, `pause`, `resume`, `resize` and `dispose` anymore. <br>
 With Kotlin we can also use the **property access** syntax instead of calling the _setter_ methods. E.g. `game.batch.setProjectionMatrix(camera.combined)` can be simplified to `game.batch.projectionMatrix = camera.combined`. <br>
 We no longer need to call `Gdx.gl.glClearColor` and `Gdx.gl.glClear` because this is already done within **KtxGame**. <br>
@@ -138,10 +154,10 @@ Finally, we are _adding_ and _setting_ our **GameScreen** and we __remove__ and 
     }
     ```
 
-* As a last step we also simplify our **GameScreen**. Similar to the **MainMenuScreen** we can do all the assignments of our private variables directly and by moving the `spawnRainDrop()` call from the `init` block to the `show` method let's us get rid of the `init` block. We again use the **property access** syntax, override only the necessary methods and don't call the _glClear_ methods. <br>
+* As a last step we also simplify our **GameScreen**. Similar to the **MainMenuScreen** we can do all the assignments of our variables directly and by moving the `spawnRainDrop()` call from the `init` block to the `show` method gets rid of the `init` block. We again use the **property access** syntax, override only the necessary methods and don't call the _glClear_ methods. <br>
 Next we optimize our `spawnRainDrop` method by using the **Rectangle** constructor with four parameters and directly adding it to our **raindrops** array. <br>
 Thanks to Kotlin we can also avoid the string concatenation of **"Drops Collected: " + dropsGathered** and change it to a string template **"Drops Collected: $dropsGathered"**. <br>
-There is also an easier way to keep the bucket's x value within its boundaries. We use the `MathUtils.clamp(bucket.x, 0f, 800f - 64f)` method for it. <br>
+There is also an easier way to keep the bucket's x value within its boundaries. We use the `MathUtils.clamp(bucket.x, 0f, 800f - 64f)` method for it which as a first parameter takes the value to clamp. Second parameter is the minimum value and the third parameter is the maximum value. <br>
 As a last step we change `Gdx.graphics.getDeltaTime()` to `delta` which is passed to the Screen's render method and represents the same value.
 
     ```Kotlin
