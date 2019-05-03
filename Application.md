@@ -129,11 +129,12 @@ In addition we changed **lateinit var** batch and font to **val by lazy** becaus
 Since we are implementing **KtxScreen** we do not need to override `hide`, `show`, `pause`, `resume`, `resize` and `dispose` anymore. <br>
 With Kotlin we can also use the **property access** syntax instead of calling the _setter_ methods. E.g. `game.batch.setProjectionMatrix(camera.combined)` can be simplified to `game.batch.projectionMatrix = camera.combined`. <br>
 We no longer need to call `Gdx.gl.glClearColor` and `Gdx.gl.glClear` because this is already done within **KtxGame**. <br>
-Finally, we are _adding_ and _setting_ our **GameScreen** and we __remove__ and __dispose__ our MainMenuScreen since it will no longer be needed.
+Finally, we are _adding_ and _setting_ our **GameScreen** and we __remove__ and __dispose__ our MainMenuScreen since it will no longer be needed. <br>
+As a minor thing we change `var camera` to `val camera` since the camera won't be reassigned.
 
     ```Kotlin
     class MainMenuScreen(val game: Game) : KtxScreen {
-        private var camera = OrthographicCamera().apply { setToOrtho(false, 800f, 480f) }
+        private val camera = OrthographicCamera().apply { setToOrtho(false, 800f, 480f) }
 
         override fun render(delta: Float) {
             camera.update()
@@ -158,29 +159,30 @@ Finally, we are _adding_ and _setting_ our **GameScreen** and we __remove__ and 
 Next we optimize our `spawnRainDrop` method by using the **Rectangle** constructor with four parameters and directly adding it to our **raindrops** array. <br>
 Thanks to Kotlin we can also avoid the string concatenation of **"Drops Collected: " + dropsGathered** and change it to a string template **"Drops Collected: $dropsGathered"**. <br>
 There is also an easier way to keep the bucket's x value within its boundaries. We use the `MathUtils.clamp(bucket.x, 0f, 800f - 64f)` method for it which as a first parameter takes the value to clamp. Second parameter is the minimum value and the third parameter is the maximum value. <br>
-As a last step we change `Gdx.graphics.getDeltaTime()` to `delta` which is passed to the Screen's render method and represents the same value.
+We can also change `Gdx.graphics.getDeltaTime()` to `delta` which is passed to the Screen's render method and represents the same value. <br>
+Again, we change all `var` to `val` where possible and we can also simplify `lastDropTime: Long = 0L` and `dropsGathered: Int = 0` to `lastDropTime = 0L` and `dropsGathered = 0`. 
 
     ```Kotlin
     class GameScreen(val game: Game) : KtxScreen {
         // load the images for the droplet & bucket, 64x64 pixels each
-        private var dropImage = Texture(Gdx.files.internal("images/drop.png"))
-        private var bucketImage = Texture(Gdx.files.internal("images/bucket.png"))
+        private val dropImage = Texture(Gdx.files.internal("images/drop.png"))
+        private val bucketImage = Texture(Gdx.files.internal("images/bucket.png"))
         // load the drop sound effect and the rain background music
-        private var dropSound = Gdx.audio.newSound(Gdx.files.internal("sounds/drop.wav"))
-        private var rainMusic = Gdx.audio.newMusic(Gdx.files.internal("music/rain.mp3")).apply { isLooping = true }
+        private val dropSound = Gdx.audio.newSound(Gdx.files.internal("sounds/drop.wav"))
+        private val rainMusic = Gdx.audio.newMusic(Gdx.files.internal("music/rain.mp3")).apply { isLooping = true }
         // The camera ensures we can render using our target resolution of 800x480
         //    pixels no matter what the screen resolution is.
-        private var camera = OrthographicCamera().apply { setToOrtho(false, 800f, 480f) }
+        private val camera = OrthographicCamera().apply { setToOrtho(false, 800f, 480f) }
         // create a Rectangle to logically represent the bucket
         // center the bucket horizontally
         // bottom left bucket corner is 20px above
-        private var bucket = Rectangle(800f / 2f - 64f / 2f, 20f, 64f, 64f)
+        private val bucket = Rectangle(800f / 2f - 64f / 2f, 20f, 64f, 64f)
         // create the touchPos to store mouse click position
-        private var touchPos = Vector3()
+        private val touchPos = Vector3()
         // create the raindrops array and spawn the first raindrop
-        private var raindrops = Array<Rectangle>() // gdx, not Kotlin Array
-        private var lastDropTime: Long = 0L
-        private var dropsGathered: Int = 0
+        private val raindrops = Array<Rectangle>() // gdx, not Kotlin Array
+        private var lastDropTime = 0L
+        private var dropsGathered = 0
 
         private fun spawnRaindrop() {
             raindrops.add(Rectangle(MathUtils.random(0f, 800f - 64f), 480f, 64f, 64f))
