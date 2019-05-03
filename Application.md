@@ -2,7 +2,7 @@ Setup is done? Initial LibGDX game window is starting up? Great job! :)
 
 Now let's focus on the fun part. First we will look into the [app](https://github.com/libktx/ktx/blob/master/app/README.md) extension from LibKTX.
 
-The starting point of the tutorial will be the [plain-kotlin branch](https://github.com/Quillraven/SimpleKtxGame/tree/plain-kotlin) that is simply containing the [Kotlin code](https://gist.github.com/dksmiffs/d921cc20ca6d96284266d13077929705) for the [LibGDX Extending the Simple Game](https://github.com/libgdx/libgdx/wiki/Extending-the-simple-game) tutorial.
+The starting point of the tutorial will be the [00-plain-kotlin branch](https://github.com/Quillraven/SimpleKtxGame/tree/00-plain-kotlin) that is simply containing the [Kotlin code](https://gist.github.com/dksmiffs/d921cc20ca6d96284266d13077929705) for the [LibGDX Extending the Simple Game](https://github.com/libgdx/libgdx/wiki/Extending-the-simple-game) tutorial.
 
 In this part we will improve the **Game** and **Screen** classes by using the **KTX** counterparts. In addition we will improve the code a little bit with some general coding and Kotlin best practices.
 
