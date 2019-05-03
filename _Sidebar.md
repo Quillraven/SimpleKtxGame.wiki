@@ -10,6 +10,7 @@
       <li>Assets and TextureAtlas</li>
       <li>Pool</li>
       <li>Ashley</li>
+      <li>Inject</li>
     </ul>
   </li>
 </ul>
