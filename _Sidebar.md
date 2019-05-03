@@ -9,8 +9,8 @@
       <li>Log</li>
       <li>Assets and TextureAtlas</li>
       <li>Pool</li>
-      <li>Ashley</li>
       <li>Inject</li>
+      <li>Ashley</li>
     </ul>
   </li>
 </ul>
