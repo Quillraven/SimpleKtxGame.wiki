@@ -10,7 +10,7 @@
       <li><a href="https://github.com/Quillraven/SimpleKtxGame/wiki/Assets-and-TextureAtlas">Assets and TextureAtlas</a></li>
       <li><a href="https://github.com/Quillraven/SimpleKtxGame/wiki/Pool">Pool</a></li>
       <li><a href="https://github.com/Quillraven/SimpleKtxGame/wiki/Inject">Inject</a></li>
-      <li>Ashley</li>
+      <li><a href="https://github.com/Quillraven/SimpleKtxGame/wiki/Ashley">Ashley</a></li>
     </ul>
   </li>
 </ul>
