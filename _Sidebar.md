@@ -8,7 +8,7 @@
       <li><a href="https://github.com/Quillraven/SimpleKtxGame/wiki/Graphics-and-Collections">Graphics and Collections</a></li>
       <li><a href="https://github.com/Quillraven/SimpleKtxGame/wiki/Log">Log</a></li>
       <li><a href="https://github.com/Quillraven/SimpleKtxGame/wiki/Assets-and-TextureAtlas">Assets and TextureAtlas</a></li>
-      <li>Pool</li>
+      <li><a href="https://github.com/Quillraven/SimpleKtxGame/wiki/Pool">Pool</a></li>
       <li>Inject</li>
       <li>Ashley</li>
     </ul>
