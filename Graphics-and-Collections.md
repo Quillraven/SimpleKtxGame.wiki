@@ -1,4 +1,4 @@
-This section will introduce the LibKTX [graphics](https://github.com/libktx/ktx/blob/master/graphics/README.md) and [collections](https://github.com/libktx/ktx/blob/master/collections/README.md) extensions to see how they can further improve our life as a game developer. 
+This section will introduce the LibKTX [graphics](https://github.com/libktx/ktx/blob/master/graphics/README.md) and [collections](https://github.com/libktx/ktx/blob/master/collections/README.md) extensions to see how they can further improve our life as a game developer. It is also the _last mandatory_ section for the game. All following sections are something in addition to further improve your Kotlin game development skills. <br>
 As a starting point we use the code from the [previous section](https://github.com/Quillraven/SimpleKtxGame/wiki/Application) which you can find in the repository under the [01-app branch](https://github.com/Quillraven/SimpleKtxGame/tree/01-app).
 
 First thing we need to do again is to update our project's **build.gradle** file to add the additional LibKTX extensions. Re-sync your project once you have added the two additional lines.
