@@ -1,1 +1,2 @@
-TBD
+As mentioned in the [previous section](https://github.com/Quillraven/SimpleKtxGame/wiki/Graphics-and-Collections) all following sections (including this one) are optional and were not covered in the original LibGDX tutorial. However, I recommed to read them as well because they are basic things that you will need in every game. <br>
+Without further ado let's jump into **logging**. Please refer to the [official LibGDX documentation](https://github.com/libgdx/libgdx/wiki/Logging)...
