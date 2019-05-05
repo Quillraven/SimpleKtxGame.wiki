@@ -68,7 +68,7 @@ override fun dispose() {
 // ...
 ```
 
-To see our new debug lines we also need to adjust our **DesktopLauncher** to set the correct loglevel. This can be done anywhere but we will do it in the DesktopLauncher for now. The **default** loglevel is **Info**. We will set to **Debug**.
+To see our new debug lines we also need to adjust our **DesktopLauncher** to set the correct loglevel. This can be done anywhere but we will do it in the DesktopLauncher for now. The **default** loglevel is **Info**. We will set it to **Debug**.
 
 ```Kotlin
 object DesktopLauncher {
