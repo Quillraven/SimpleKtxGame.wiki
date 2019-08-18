@@ -9,6 +9,9 @@ In this part we will improve the **Game** and **Screen** classes by using the **
 ***
 
 To use the [KTX app](https://github.com/libktx/ktx/blob/master/app/README.md) extension we first need to update our project's **build.gradle** file by adding a **ktxVersion** variable and a new dependency to our **core** project.
+
+**Please note that the gdxVersion and ktxVersion should match. When I wrote this tutorial I used libGDX 1.9.9 and libKTX 1.9.9-b1. As of today (2019-08-18) I recommend to use libGDX 1.9.10 and libKTX 1.9.10-b1. Refer to [KTX version](https://github.com/libktx/ktx/releases) and [LibGDX version](https://github.com/libgdx/libgdx/releases) to see the latest stable releases that you can use.**
+
 ```Diff
 allprojects {
     apply plugin: "idea"
