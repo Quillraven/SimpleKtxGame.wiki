@@ -33,7 +33,7 @@ class Game : ApplicationAdapter() {
 
 ![Convert](https://www.dropbox.com/s/uk7gzb06y5ep91q/convert.png?raw=1)
 ![Create run configuration](https://www.dropbox.com/s/1dxp886km2tka1p/run.png?raw=1)
-![Update configuration](https://www.dropbox.com/s/5ucdepqz1xaryng/run-config.png?raw=1)
+![Update configuration](https://user-images.githubusercontent.com/93260/100916874-a7ee7380-34d6-11eb-98ee-d31a452b02dc.png)
 ![Empty game screen](https://www.dropbox.com/s/rlhe6h20m7da8co/empty-game.png?raw=1)
 
 # Known issues
