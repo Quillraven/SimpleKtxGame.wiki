@@ -4,7 +4,9 @@ Like with any other game we need to start with setting up our development enviro
 
 I will use [IntelliJ](https://www.jetbrains.com/idea/) as IDE which should be similar to [Android Studio](https://developer.android.com/studio). 
 I won't explain how it works in Eclipse since I would not recommend this IDE unless you are working on a Rich Client Platform project which we don't.
-The version that I use while writing this page is 2019.2 with LibGDX 1.9.10 and LibKTX 1.9.10-b1.
+The version that I use while writing this page is 2019.2 with LibGDX 1.9.10 and LibKTX 1.9.10-b1 
+
+**Update as of 2020-12-02:** updated codebase to LibGDX 1.9.12 and LibKTX 1.9.12-b1.
 
 To start it off download the latest version of [LibGDX Setup Jar](https://libgdx.badlogicgames.com/nightlies/dist/gdx-setup.jar) and run it.
 Provide the mandatory information according to your needs **but before** you click on **Generate** you should click on **Advanced** and tick **Use Kotlin** (refer to screenshot below).
@@ -33,3 +35,22 @@ class Game : ApplicationAdapter() {
 ![Create run configuration](https://www.dropbox.com/s/1dxp886km2tka1p/run.png?raw=1)
 ![Update configuration](https://www.dropbox.com/s/5ucdepqz1xaryng/run-config.png?raw=1)
 ![Empty game screen](https://www.dropbox.com/s/rlhe6h20m7da8co/empty-game.png?raw=1)
+
+# Known issues
+
+In case you receive a "Could not load main class" error then don't be frustrated. This is a very common problem that a lot of people face out there. To save you the time of googling hours for a solution, here it is:
+- Go to the build.gradle file of your desktop project
+- Add following lines
+    ```diff
+    project.ext.mainClassName = "com.libktx.game.desktop.DesktopLauncher"
+    project.ext.assetsDir = new File("../android/assets")
+
+    + dependencies {
+    +   runtimeClasspath files("../core/build/classes/kotlin/main")
+    +   runtimeClasspath files("build/classes/kotlin/main")
+    + }
+    ```
+- Refresh your gradle project
+- Try it again. It should work now
+
+In my opinion the official LibGDX setup is not creating very good gradle files. As an alternative you can use [gdx-liftoff](https://github.com/tommyettinger/gdx-liftoff). It creates more modern gradle files which are causing less issues at least on my end.
