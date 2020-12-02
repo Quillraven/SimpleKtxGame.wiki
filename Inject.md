@@ -44,7 +44,6 @@ Example: a call to `context.bindSingleton<Batch>(SpriteBatch())` will register *
 override fun create() {
     addScreen(LoadingScreen(this))
     context.register {
-        bindSingleton(this@Game)
         bindSingleton<Batch>(SpriteBatch())
         bindSingleton(BitmapFont())
         bindSingleton(AssetManager())
@@ -52,7 +51,7 @@ override fun create() {
         //    pixels no matter what the screen resolution is.
         bindSingleton(OrthographicCamera().apply { setToOrtho(false, 800f, 480f) })
 
-        addScreen(LoadingScreen(inject(), inject(), inject(), inject(), inject()))
+        addScreen(LoadingScreen(this@Game, inject(), inject(), inject(), inject()))
     }
     setScreen<LoadingScreen>()
     super.create()
