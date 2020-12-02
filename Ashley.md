@@ -26,7 +26,6 @@ Next we are going to create a `PooledEngine` for our game to get the advantages 
         private val context = Context()
         override fun create() {
             context.register {
-                bindSingleton(this@Game)
                 bindSingleton<Batch>(SpriteBatch())
                 bindSingleton(BitmapFont())
                 bindSingleton(AssetManager())
@@ -35,7 +34,7 @@ Next we are going to create a `PooledEngine` for our game to get the advantages 
                 bindSingleton(OrthographicCamera().apply { setToOrtho(false, 800f, 480f) })
 +               bindSingleton(PooledEngine())
 
-                addScreen(LoadingScreen(inject(), inject(), inject(), inject(), inject()))
+                addScreen(LoadingScreen(this@Game, inject(), inject(), inject(), inject()))
 +               addScreen(GameScreen(inject(), inject(), inject(), inject(), inject()))
             }
             setScreen<LoadingScreen>()
